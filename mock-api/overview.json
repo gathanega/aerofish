@@ -1,0 +1,56 @@
+{
+  "server_time": "2026-10-24T10:48:43.455Z",
+  "updated_at": "2026-10-24T10:48:43.455Z",
+  "pond": "Kolam Utama",
+  "device_id": "AEROFISH-01",
+  "water": {
+    "status": "ok",
+    "summary": "Semua parameter berada dalam rentang aman.",
+    "issues": []
+  },
+  "feeder": {
+    "capacity_grams": 5000,
+    "remaining_grams": 3100,
+    "remaining_pct": 62,
+    "avg_daily_grams": 450,
+    "est_days_left": 6.9,
+    "low_pct": 20
+  },
+  "ml_decision": {
+    "decided_at": "2026-10-24T10:36:43.455Z",
+    "scheduled_at": "2026-10-24T12:28:43.455Z",
+    "grams": 50,
+    "confidence": 0.87,
+    "model": "AeroFish-FeedNet v1.3",
+    "factors": [
+      {
+        "key": "temp",
+        "label": "Suhu air",
+        "note": "28,4 °C, optimal untuk nafsu makan",
+        "effect": "up",
+        "weight": 0.38
+      },
+      {
+        "key": "do",
+        "label": "Oksigen terlarut",
+        "note": "Cukup, ikan aktif makan",
+        "effect": "up",
+        "weight": 0.31
+      },
+      {
+        "key": "turb",
+        "label": "Kekeruhan",
+        "note": "Sisa pakan sebelumnya rendah",
+        "effect": "neutral",
+        "weight": 0.19
+      },
+      {
+        "key": "hist",
+        "label": "Riwayat nafsu makan",
+        "note": "Pakan terakhir habis dalam 9 menit",
+        "effect": "up",
+        "weight": 0.12
+      }
+    ]
+  }
+}

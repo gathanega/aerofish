@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AeroFish · Dashboard smart aquaculture</title>
+<meta name="description" content="AeroFish: pemberian pakan adaptif berbasis machine learning dan pengendalian kualitas air otomatis untuk budidaya ikan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C32 4 12 27 12 40a20 20 0 0 0 40 0C52 27 32 4 32 4Z' fill='%230FB5A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header class="afh">
+  <div class="afh-bar">
+    <a class="afh-brand" href="#ringkasan" aria-label="AeroFish, ke ringkasan">
+      <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="afg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4C2"/><stop offset="1" stop-color="#1E6FD9"/></linearGradient></defs>
+        <path d="M32 3C32 3 11 26 11 40a21 21 0 0 0 42 0C53 26 32 3 32 3Z" fill="url(#afg)"/>
+        <path d="M20 41c3.5-5.2 9.5-7.6 15-6.2 2.2.6 4 1.8 5.4 3.4l5.1-4.2v10l-5.1-4.2c-1.4 1.6-3.2 2.8-5.4 3.4-5.500 1.400-11.500-1-15-6.200Z" fill="#fff"/>
+        <circle cx="27" cy="39.500" r="1.600" fill="#1E6FD9"/>
+      </svg>
+      <span><b>Aero<i>Fish</i></b><small>Smart aquaculture</small></span>
+    </a>
+    <button class="afh-burger" type="button" aria-controls="afh-nav" aria-expanded="false" aria-label="Buka menu">
+      <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="afh-nav" id="afh-nav" aria-label="Menu utama">
+      <a class="afh-link" href="#ringkasan">Ringkasan</a>
+      <a class="afh-link" href="#monitoring">Monitoring</a>
+      <a class="afh-link" href="#pakan">Kontrol pakan</a>
+      <a class="afh-link" href="#air">Kualitas air</a>
+      <span class="afh-live" id="conn" role="status"><i></i><span>Menghubungkan…</span></span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="pagehead">
+    <div>
+      <h1>Dashboard <span style="color:var(--teal-d)" id="pondName">Kolam Utama</span></h1>
+      <div class="sub" id="pageSub">Pakan adaptif berbasis ML dan pengendalian kualitas air otomatis</div>
+    </div>
+    <div class="demobar" id="demobar" hidden>
+      <span><b>Data contoh</b>, server belum terhubung. Simulasi kondisi:</span>
+      <div class="seg" role="radiogroup" aria-label="Simulasi kondisi air" id="scen">
+        <button type="button" role="radio" data-s="aman" aria-checked="true">Aman</button>
+        <button type="button" role="radio" data-s="warn" aria-checked="false">Perlu Perhatian</button>
+        <button type="button" role="radio" data-s="bahaya" aria-checked="false">Bahaya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Ringkasan -->
+  <section id="ringkasan" aria-labelledby="h-ringkasan" class="stack">
+    <div class="sechead"><h2 id="h-ringkasan">Ringkasan</h2><span class="muted small" id="updated"></span></div>
+    <div class="ov">
+      <article class="card hero st-ok" id="hero" aria-live="polite"></article>
+      <article class="card tank" id="tank"></article>
+      <article class="card ml" id="ml"></article>
+    </div>
+  </section>
+
+  <!-- 2. Monitoring kualitas air -->
+  <section id="monitoring" aria-labelledby="h-mon" class="stack">
+    <div class="sechead"><h2 id="h-mon">Monitoring kualitas air</h2><span class="muted small">Pilih parameter untuk melihat grafiknya</span></div>
+    <div class="pcards" id="pcards"></div>
+    <div class="panel chart-panel">
+      <div class="head">
+        <div>
+          <h2 id="chartTitle">Tren Suhu Air</h2>
+          <div class="live" id="liveline"><i></i><span>Real-time</span></div>
+        </div>
+        <div class="seg" role="tablist" aria-label="Rentang waktu" id="ranges">
+          <button type="button" role="tab" data-r="6h" aria-selected="false">6 jam</button>
+          <button type="button" role="tab" data-r="24h" aria-selected="true">24 jam</button>
+          <button type="button" role="tab" data-r="7d" aria-selected="false">7 hari</button>
+        </div>
+      </div>
+      <div class="chartbox" id="chartbox"></div>
+      <div class="stats" id="stats"></div>
+      <p class="note">Pita hijau pada grafik adalah rentang aman. Titik terakhir diperbarui otomatis.</p>
+    </div>
+  </section>
+
+  <!-- 3. Kontrol sistem pakan -->
+  <section id="pakan" aria-labelledby="h-pakan" class="stack">
+    <div class="sechead"><h2 id="h-pakan">Kontrol sistem pakan</h2></div>
+    <div class="two">
+      <div class="panel" id="feedctl"></div>
+      <div class="panel">
+        <div class="head"><h2>Riwayat pemberian pakan</h2><span class="muted small" id="logcount"></span></div>
+        <div class="tw"><table id="logtable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Pengendalian kualitas air -->
+  <section id="air" aria-labelledby="h-air" class="stack">
+    <div class="sechead"><h2 id="h-air">Pengendalian kualitas air</h2></div>
+    <div class="panel">
+      <div class="modeline">
+        <div><div class="lbl">Mode pengendalian</div><div class="small muted" id="wmHint"></div></div>
+        <div class="seg teal" role="radiogroup" aria-label="Mode pengendalian air" id="wmode">
+          <button type="button" role="radio" data-m="auto" aria-checked="true">Otomatis</button>
+          <button type="button" role="radio" data-m="manual" aria-checked="false">Manual</button>
+        </div>
+      </div>
+    </div>
+    <div class="alert" id="walert" role="alert" hidden></div>
+    <div class="devs" id="devs"></div>
+    <div class="panel"><div class="head"><h3>Aturan mode otomatis</h3></div><div class="rules" id="rules"></div></div>
+  </section>
+
+  <footer class="foot">AeroFish · Sistem Smart Aquaculture Berbasis IoT dan Machine Learning</footer>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="mock-api/mock-data.js"></script>
+<!-- Chart.js dari CDN (versi dipasang). Bila gagal dimuat, js/charts.js memakai grafik SVG cadangan. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.js" crossorigin="anonymous" onerror="window.__noChartJs=true"></script>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

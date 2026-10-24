@@ -1,0 +1,78 @@
+{
+  "server_time": "2026-10-24T10:48:43.455Z",
+  "device_id": "AEROFISH-01",
+  "pond": "Kolam Utama",
+  "ts": "2026-10-24T10:48:43.455Z",
+  "readings": {
+    "temp": {
+      "value": 29.3,
+      "status": "ok"
+    },
+    "ph": {
+      "value": 7.52,
+      "status": "ok"
+    },
+    "turb": {
+      "value": 10.6,
+      "status": "ok"
+    },
+    "do": {
+      "value": 7.02,
+      "status": "ok"
+    }
+  },
+  "thresholds": {
+    "temp": {
+      "label": "Suhu Air",
+      "unit": "°C",
+      "dec": 1,
+      "ok": [
+        26,
+        32
+      ],
+      "warn": [
+        24,
+        34
+      ]
+    },
+    "ph": {
+      "label": "pH",
+      "unit": "",
+      "dec": 2,
+      "ok": [
+        6.5,
+        8.5
+      ],
+      "warn": [
+        6,
+        9
+      ]
+    },
+    "turb": {
+      "label": "Kekeruhan",
+      "unit": "NTU",
+      "dec": 1,
+      "ok": [
+        0,
+        25
+      ],
+      "warn": [
+        0,
+        40
+      ]
+    },
+    "do": {
+      "label": "Oksigen Terlarut",
+      "unit": "mg/L",
+      "dec": 2,
+      "ok": [
+        5,
+        20
+      ],
+      "warn": [
+        3,
+        20
+      ]
+    }
+  }
+}

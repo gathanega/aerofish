@@ -1,0 +1,60 @@
+/* AeroFish: token + komponen dasar (diadaptasi dari airtracking.css: kartu, pill, tab, tombol, tabel) */
+:root{
+  --bg:#F3F9FC;--card:#fff;--s2:#F3F9FC;--ink:#0C2B45;--ink2:#587089;--ink3:#587089;
+  --blue:#1E6FD9;--blue-d:#1859B0;--blue2:#DCEAFB;
+  --teal:#0FB5A6;--teal-d:#087A71;--teal2:#DDF5F1;
+  --line:#E0EBF3;--grid:#E6EFF6;
+  --good:#087A71;--good2:#DDF5F1;
+  --warn:#8F5F00;--warn2:#FCF0C9;
+  --crit:#B3261E;--crit2:#FCE0DD;
+  --fd:'Outfit',system-ui,sans-serif;--fb:'Outfit',system-ui,sans-serif;--fm:'Outfit',system-ui,sans-serif;
+  color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);-webkit-text-size-adjust:100%}
+.wrap{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding:22px max(16px,env(safe-area-inset-right,0px)) max(48px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:28px;line-height:1.15}h2{font-size:19px;line-height:1.2}h3{font-size:16px}
+p{margin:0}
+.mono{font-family:var(--fm)}.mono,td,th,.tnum{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink2)}.small{font-size:12.5px}
+.lbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.sub{color:var(--ink2);font-size:14px;margin-top:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.empty{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink2);font-size:14px;padding:22px;border-radius:12px;background:var(--s2)}
+.note{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--blue2);color:var(--blue-d)}
+.pill.ok{background:var(--good2);color:var(--good)}.pill.warn{background:var(--warn2);color:var(--warn)}.pill.crit{background:var(--crit2);color:var(--crit)}.pill.off{background:var(--grid);color:var(--ink2)}
+
+/* segmented toggle (tab / mode) */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{font:500 13.5px var(--fb);padding:8px 14px;background:transparent;color:var(--ink2);border:0;border-right:1px solid var(--line);cursor:pointer;min-height:38px}
+.seg button:last-child{border-right:0}
+.seg button[aria-checked=true],.seg button[aria-selected=true]{background:var(--blue);color:#fff}
+.seg.teal button[aria-checked=true]{background:var(--teal-d)}
+
+.btn{font:600 14px var(--fb);padding:10px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;transition:background .15s,box-shadow .15s}
+.btn:hover:not(:disabled){background:var(--blue-d)}
+.btn.teal{background:var(--teal-d);border-color:var(--teal-d)}.btn.teal:hover:not(:disabled){background:#065F58}
+.btn.ghost{background:transparent;color:var(--blue-d)}.btn.ghost:hover:not(:disabled){background:var(--blue2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.busy{cursor:progress}
+
+:is(.btn,.seg button,button.pc,input,a,.chip,.switch):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+label{display:block;font-size:13px;color:var(--ink2);font-weight:500}
+input[type=number]{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:600 18px var(--fb);background:#fff;color:var(--ink);min-height:48px}
+input[type=number]:disabled{background:var(--s2);color:var(--ink2)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);background:var(--s2);font-weight:600}
+tr:last-child td{border-bottom:0}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,34 @@
+/* Header AeroFish: pola sama dengan header.css referensi (logo, menu bergaris bawah, burger di mobile), CTA diganti indikator koneksi */
+.afh{--h-ink:#0C2B45;--h-mute:#587089;--h-link:#1E6FD9;--h-underline:#0FB5A6;
+  position:sticky;top:0;z-index:2000;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px);font-family:var(--fb)}
+.afh *{box-sizing:border-box}
+.afh-bar{max-width:1152px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.afh-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--h-ink);min-width:0}
+.afh-brand svg{flex:none;display:block}
+.afh-brand b{display:block;font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.afh-brand b i{font-style:normal;color:var(--teal-d)}
+.afh-brand small{display:block;font-size:13px;font-weight:500;color:var(--h-mute);margin-top:1px;white-space:nowrap}
+.afh-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+.afh-link{position:relative;font-size:15.5px;font-weight:600;text-decoration:none;color:var(--h-link);padding:8px 0;white-space:nowrap}
+.afh-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--h-underline);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.afh-link:hover::after,.afh-link[aria-current=true]::after{transform:scaleX(1)}
+.afh-link[aria-current=true]{color:var(--h-ink)}
+.afh-live{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--teal2);color:var(--teal-d);font:600 14px var(--fb);white-space:nowrap}
+.afh-live i{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(15,181,166,.55);animation:ping 2s infinite}
+.afh-live.demo{background:var(--blue2);color:var(--blue-d)}.afh-live.demo i{background:var(--blue);animation:none}
+.afh-live.off{background:var(--crit2);color:var(--crit)}.afh-live.off i{background:var(--crit);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(15,181,166,0)}100%{box-shadow:0 0 0 0 rgba(15,181,166,0)}}
+.afh-burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--h-ink);cursor:pointer;align-items:center;justify-content:center;flex:none}
+.afh-burger svg{width:24px;height:24px}.afh-burger .x{display:none}.afh-burger[aria-expanded=true] .x{display:block}.afh-burger[aria-expanded=true] .m{display:none}
+.afh :is(a,button):focus-visible{outline:3px solid var(--h-underline);outline-offset:3px;border-radius:6px}
+@media(max-width:900px){
+  .afh-bar{flex-wrap:wrap;gap:8px 16px}
+  .afh-burger{display:inline-flex}
+  .afh-nav{display:none;order:3;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;margin:0;border-top:1px solid var(--line);padding-top:6px}
+  .afh-nav.is-open{display:flex}
+  .afh-link{padding:14px 4px;border-bottom:1px solid var(--grid)}
+  .afh-link::after{bottom:8px;right:auto;width:36px}
+  .afh-live{margin:12px 0 8px;justify-content:center}
+}
+@media(max-width:560px){.afh-brand svg{width:40px;height:40px}.afh-brand b{font-size:20px}.afh-brand small{font-size:12px}}

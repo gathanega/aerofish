@@ -1,0 +1,11 @@
+{
+  "server_time": "2026-10-24T10:48:43.455Z",
+  "mode": "auto",
+  "max_manual_grams": 200,
+  "presets": [
+    25,
+    50,
+    100
+  ],
+  "next_run_at": "2026-10-24T12:28:43.455Z"
+}

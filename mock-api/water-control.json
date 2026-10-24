@@ -1,0 +1,26 @@
+{
+  "server_time": "2026-10-24T10:48:43.455Z",
+  "mode": "auto",
+  "devices": {
+    "aerator": {
+      "label": "Aerator",
+      "state": "off",
+      "since": "2026-10-24T09:13:43.455Z",
+      "runtime_today_min": 142,
+      "rule": "Menyala otomatis saat DO < 5,0 mg/L"
+    },
+    "pump": {
+      "label": "Pompa Air",
+      "state": "off",
+      "since": "2026-10-24T06:48:43.455Z",
+      "runtime_today_min": 36,
+      "rule": "Menyala otomatis saat kekeruhan > 25 NTU"
+    }
+  },
+  "auto_rules": {
+    "aerator_on_below_do": 5,
+    "aerator_off_above_do": 5.8,
+    "pump_on_above_turb": 25,
+    "pump_off_below_turb": 18
+  }
+}
