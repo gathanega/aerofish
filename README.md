@@ -66,7 +66,7 @@ Dashboard adalah situs statis: tidak perlu build, PHP, atau database. Cukup saji
 ### Langkah 0. Siapkan kode
 
 ```bash
-git clone https://github.com/<username>/aerofish.git
+git clone https://github.com/gathanega/aerofish.git
 cd aerofish
 ```
 
@@ -95,11 +95,11 @@ git init
 git add .
 git commit -m "AeroFish dashboard"
 git branch -M main
-git remote add origin https://github.com/<username>/aerofish.git
+git remote add origin https://github.com/gathanega/aerofish.git
 git push -u origin main
 ```
 
-Lalu di GitHub: **Settings → Pages → Build and deployment**, pilih *Deploy from a branch*, branch `main`, folder `/ (root)`, klik **Save**. Alamat situs: `https://<username>.github.io/aerofish/`.
+Lalu di GitHub: **Settings → Pages → Build and deployment**, pilih *Deploy from a branch*, branch `main`, folder `/ (root)`, klik **Save**. Alamat situs: `https://gathanega.github.io/aerofish/`.
 
 ### Opsi C. Netlify / Cloudflare Pages / Vercel (gratis, paling mudah)
 
